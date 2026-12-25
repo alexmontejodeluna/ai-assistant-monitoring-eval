@@ -1,0 +1,9 @@
+{
+ "xquad-es.parquet": {"url": "https://huggingface.co/datasets/google/xquad/resolve/51adfef1c1287aab1d2d91b5bead9bcfb9c68583/xquad.es/validation-00000-of-00001.parquet", "sha256": "69b6ad587e2ebcb0b00105f6736661154f9b1ce95eaa581bcac240d6edfc11ce", "licence": "CC BY-SA 4.0"},
+ "e5-small-int8.onnx": {"url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx/model_qint8_avx512_vnni.onnx", "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88", "licence": "MIT"},
+ "e5-small-tokenizer.json": {"url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx/tokenizer.json", "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39", "licence": "MIT"},
+ "minilm-int8.onnx": {"url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/onnx/model_qint8_avx512_vnni.onnx", "sha256": "783fea82d71a58179b830a4dbd2d58447e640609e98eedf9ffa12622d375a672", "licence": "Apache 2.0"},
+ "minilm-tokenizer.json": {"url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/tokenizer.json", "sha256": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8", "licence": "Apache 2.0"},
+ "nli-int8.onnx": {"url": "https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7/resolve/b5113eb38ab63efdd7f280f8c144ea8b13f978ce/onnx/model_quantized.onnx", "sha256": "18307c3bcb5d896a624c077af061b259d341829f3d13c8b3d49a044e28d4fe6a", "licence": "MIT"},
+ "nli-tokenizer.json": {"url": "https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7/resolve/b5113eb38ab63efdd7f280f8c144ea8b13f978ce/tokenizer.json", "sha256": "e23095eb61ba944c7be3a5d3e8ec19e37ce7ced0daa03550bde03e83c21b3f8a", "licence": "MIT"}
+}
