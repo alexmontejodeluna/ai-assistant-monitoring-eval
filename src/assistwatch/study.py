@@ -20,7 +20,7 @@ from .tables import NAMES, arrays, controls, table
 WARMUP, HORIZON = 200, 1000
 SHARE_UNDOCUMENTED, N_FEW = 0.4, 5
 REVIEW_EVERY = 20  # a person reads one answer in twenty
-OUTER, INNER = 200, 50
+OUTER, INNER = 60, 50
 NEVER = np.iinfo(np.int32).max
 RESULTS = ROOT / "results"
 MONITORS = {

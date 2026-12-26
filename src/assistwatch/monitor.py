@@ -49,7 +49,7 @@ def peaks(z: np.ndarray, upwards_only: bool = False) -> np.ndarray:
     return out
 
 
-def healthy_peaks(values: np.ndarray, groups: np.ndarray, streams: int = 4000, horizon: int = HORIZON, seed: int = 0,
+def healthy_peaks(values: np.ndarray, groups: np.ndarray, streams: int = 2000, horizon: int = HORIZON, seed: int = 0,
                   upwards_only: bool = False) -> np.ndarray:
     """Highest CUSUM per signal in healthy streams: half of the reference sets the mean, the other half is the traffic.
 

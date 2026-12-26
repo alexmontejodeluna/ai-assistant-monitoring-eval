@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On call for an AI assistant</title>
+<meta name="description" content="Watch the answers of an AI assistant, notice when it breaks and compare yourself with a monitor. Recorded answers of a real local model.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f1f6f2'/%3E%3Cpath d='M2 20h8l3-9 5 15 4-10h8' fill='none' stroke='%23b3202a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#f1f6f2; --grid:#cfe0d5; --grid-strong:#a9c6b4; --ink:#16264a; --soft:#50607c; --red:#b3202a; --case:#dfe5ec; --white:#fff; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--case); color:var(--ink); font:400 1.0625rem/1.55 Barlow, "Segoe UI", sans-serif; }
+main { max-width:1120px; margin:0 auto; padding:1.5rem 1.25rem 4rem; }
+h1, h2, h3 { font-family:"Barlow Condensed", "Arial Narrow", sans-serif; font-weight:600; line-height:1.08; margin:0; text-wrap:balance; }
+h1 { font-size:clamp(2.1rem, 5.2vw, 3.6rem); max-width:17em; }
+h2 { font-size:1.9rem; margin:3.25rem 0 .6rem; }
+h3 { font-size:1.3rem; }
+p { margin:.6rem 0; max-width:42rem; }
+a { color:inherit; text-underline-offset:.18em; }
+.top { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.6rem; font-weight:500; }
+.lang { display:flex; border:1.5px solid var(--ink); border-radius:3px; overflow:hidden; }
+.lang button { border:0; background:none; color:inherit; font:500 .95rem Barlow, sans-serif; padding:.35rem .7rem; cursor:pointer; }
+.lang button[aria-pressed=true] { background:var(--ink); color:var(--white); }
+button:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid #e5a100; outline-offset:2px; }
+
+/* the recorder */
+.recorder { margin-top:1.6rem; background:var(--white); border:1.5px solid var(--ink); border-radius:6px; overflow:hidden; }
+.panel { display:flex; flex-wrap:wrap; gap:.75rem 1.1rem; align-items:center; padding:.85rem 1rem; border-bottom:1.5px solid var(--ink); }
+.panel label { display:flex; align-items:center; gap:.5rem; font-weight:500; }
+select, .act { font:500 1rem Barlow, sans-serif; color:var(--ink); border:1.5px solid var(--ink); border-radius:4px; background:var(--white); padding:.5rem .8rem; min-height:44px; max-width:100%; }
+.act { cursor:pointer; }
+.act:hover:not(:disabled) { background:var(--paper); }
+.act.main { background:var(--ink); color:var(--white); }
+.act.main:hover:not(:disabled) { background:#24386a; }
+.act.ring { background:var(--red); border-color:var(--red); color:var(--white); font-weight:600; }
+.act.ring:hover:not(:disabled) { background:#951820; }
+.act:disabled { opacity:.38; cursor:default; }
+.count { margin-left:auto; font-variant-numeric:tabular-nums; font-weight:600; }
+.body { display:grid; grid-template-columns:minmax(0, 23rem) minmax(0, 1fr); }
+.slips { border-right:1.5px solid var(--ink); padding:1rem; height:31rem; overflow:hidden; display:flex; flex-direction:column; gap:.95rem; }
+.slip { overflow-wrap:anywhere; }
+.slip q { quotes:none; display:block; color:var(--soft); font-size:.95rem; line-height:1.35; }
+.slip p { margin:.2rem 0 0; font-weight:500; line-height:1.35; }
+.slip:not(:first-child) { opacity:.55; }
+.chart { position:relative; background:var(--paper); min-height:31rem; }
+canvas { display:block; width:100%; height:31rem; }
+.cover { position:absolute; inset:0; display:grid; place-content:center; text-align:center; padding:2rem; background:var(--paper); }
+.cover p { margin:.5rem auto; max-width:27rem; }
+.verdict { border-top:1.5px solid var(--ink); padding:1.1rem 1rem 1.3rem; }
+.verdict p { max-width:52rem; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; margin-top:.8rem; }
+th, td { text-align:left; padding:.5rem .8rem .5rem 0; border-bottom:1px solid var(--grid-strong); vertical-align:top; }
+thead th { font-weight:600; border-bottom:1.5px solid var(--ink); vertical-align:bottom; }
+td.n, th.n { text-align:right; padding-right:1.2rem; }
+tr.you td { font-weight:600; background:#fbeeee; }
+.results tbody th { font-weight:500; min-width:15rem; }
+.results td { min-width:7rem; }
+.results small { display:block; color:var(--soft); font-size:.88rem; line-height:1.3; font-weight:400; }
+.results .late { color:var(--red); font-weight:600; }
+.results tr.part th { font:600 1.2rem "Barlow Condensed", sans-serif; padding-top:1.4rem; }
+.note { color:var(--soft); font-size:.97rem; }
+pre { background:var(--ink); color:#eef3fb; padding:1rem 1.1rem; border-radius:6px; overflow-x:auto; font:400 .92rem/1.6 ui-monospace, Consolas, monospace; }
+ul { padding-left:1.15rem; max-width:44rem; } li { margin:.35rem 0; }
+[hidden] { display:none !important; }
+@media (max-width:820px) {
+  .body { grid-template-columns:1fr; } .slips { border-right:0; border-bottom:1.5px solid var(--ink); height:15.5rem; }
+  .count { margin-left:0; width:100%; } .panel label { width:100%; } select { flex:1; min-width:0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="https://github.com/alexmontejodeluna/ai-assistant-monitoring-eval" data-t="code"></a>
+    <div class="lang" role="group" aria-label="Language / Idioma"><button data-lang="en">English</button><button data-lang="es">Español</button></div></div>
+  <h1 data-t="title"></h1>
+  <p data-t="lead"></p>
+  <section class="recorder" aria-live="off">
+    <div class="panel">
+      <label><span data-t="case"></span><select id="case"></select></label>
+      <button class="act main" id="start"></button>
+      <button class="act ring" id="ring" disabled data-t="ring"></button>
+      <button class="act" id="peek" aria-pressed="false"></button>
+      <button class="act" id="end" disabled data-t="end"></button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="body">
+      <div class="slips" id="slips"></div>
+      <div class="chart"><canvas id="chart"></canvas><div class="cover" id="cover"><h3 data-t="coverTitle"></h3><p data-t="coverText"></p></div></div>
+    </div>
+    <div class="verdict" id="verdict" hidden aria-live="polite"></div>
+  </section>
+
+  <h2 data-t="resultsTitle"></h2>
+  <p data-t="resultsLead"></p>
+  <div class="scroll"><table class="results" id="results"></table></div>
+  <p class="note" data-t="resultsNote"></p>
+
+  <h2 data-t="useTitle"></h2>
+  <p data-t="useLead"></p>
+  <pre id="commands"></pre>
+
+  <h2 data-t="limitsTitle"></h2>
+  <ul id="limits"></ul>
+  <p class="note" data-t="credits"></p>
+</main>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

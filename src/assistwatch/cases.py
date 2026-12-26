@@ -119,6 +119,16 @@ def cache_tables() -> dict[str, np.ndarray]:
     return {"similar": similar, "which": which, "rows": np.array(rows), "right": np.array(right)}
 
 
+def sample_for_tests() -> None:
+    """120 real answers with their passages, for the end-to-end test of the service: 60 healthy and 60 with the wrong encoder."""
+    lines = []
+    for name in ("healthy", "wrong encoder"):
+        for row in [r for r in read(name) if r["group"] == "live"][::4][:60]:
+            t = as_trace(row, "current")
+            lines.append({"release": name, "question": t.question, "passages": t.passages, "scores": t.scores, "answer": t.answer, "logprobs": t.logprobs})
+    (ROOT / "tests" / "sample_answers.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lines))
+
+
 def main() -> None:
     second_model_signals()
     out = {}
@@ -131,6 +141,7 @@ def main() -> None:
     out.update({f"loose cache/{k}": v for k, v in cache_tables().items()})
     np.savez_compressed(PATH, **out)
     print(f"{PATH}: {len(out)} arrays")
+    sample_for_tests()
 
 
 if __name__ == "__main__":

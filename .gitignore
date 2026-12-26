@@ -8,3 +8,4 @@ models/
 work/
 *.db
 *.db-*
+results/healthy_answers.jsonl
